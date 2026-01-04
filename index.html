@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VANGUARD // 2026</title>
+    <title>VANGUARD // EVIDENCE ARCHIVE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
         /* --- BRUTALIST AESTHETIC --- */
         :root {
-            --bg: #111;
-            --paper: #e6e6e6;
+            --bg: #0b0b0b;
+            --paper: #dcdcdc;
             --blood: #cc0000;
-            --ink: #0a0a0a;
-            --highlight: #ffcc00;
-            --tape: rgba(255, 255, 255, 0.4);
+            --ink: #050505;
+            --highlight: #ffd700;
+            --tape: rgba(255, 255, 255, 0.5);
         }
 
         body {
@@ -29,221 +29,149 @@
             overflow-x: hidden;
         }
 
+        /* --- NOISE OVERLAY --- */
+        .noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.05; pointer-events: none; z-index: 9999;
+        }
+
         /* --- NAVIGATION --- */
         nav {
             background: var(--ink);
             border-bottom: 2px solid var(--blood);
             padding: 15px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
+            position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
         }
 
         nav a {
-            color: var(--paper);
-            text-decoration: none;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            padding: 5px 15px;
-            border: 1px solid #333;
+            color: var(--paper); text-decoration: none;
+            font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+            text-transform: uppercase; padding: 5px 15px; border: 1px solid #333;
             transition: 0.3s;
         }
 
         nav a:hover {
-            background: var(--blood);
-            color: #fff;
-            transform: skew(-10deg);
+            background: var(--blood); color: #fff; transform: skew(-10deg);
         }
 
-        /* --- HEADERS --- */
+        /* --- CONTAINER --- */
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px 20px;
+            max-width: 1200px; margin: 0 auto; padding: 50px 20px; text-align: left;
         }
 
-        h1, h2, h3 {
-            font-family: 'Anton', sans-serif;
-            text-transform: uppercase;
-            line-height: 1;
-            margin: 0;
-        }
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: 1; margin: 0; }
 
-        /* --- SHORT NAME STYLE --- */
         .brand-box {
-            border: 10px solid var(--paper);
-            display: inline-block;
-            padding: 20px 40px;
-            margin: 40px 0 10px 0;
-            background: var(--ink);
+            border: 10px solid var(--paper); display: inline-block;
+            padding: 30px 60px; margin: 40px auto; background: var(--ink);
         }
 
-        .main-title {
-            font-size: 6rem;
-            color: var(--paper);
-            letter-spacing: 5px;
-            margin: 0;
-        }
-
-        .sub-tag {
-            background: var(--blood);
-            color: var(--paper);
-            font-family: 'Oswald', sans-serif;
-            padding: 5px 20px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 50px;
-        }
+        .main-title { font-size: 7rem; color: var(--paper); letter-spacing: 5px; }
 
         .section-header {
-            font-size: 3.5rem;
-            background: var(--paper);
-            color: var(--ink);
-            padding: 10px 30px;
-            margin: 100px 0 50px 0;
-            display: inline-block;
-            transform: rotate(-1deg);
-            border: 5px solid var(--blood);
+            font-size: 4rem; background: var(--paper); color: var(--ink);
+            padding: 10px 40px; margin: 100px 0 50px 0;
+            display: inline-block; transform: rotate(-1deg); border: 8px solid var(--blood);
         }
 
-        /* --- POLAROIDS --- */
+        /* --- THE POLAROIDS (Evidence Style) --- */
         .polaroid-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            justify-content: center;
+            display: flex; flex-wrap: wrap; gap: 50px; justify-content: center;
         }
 
         .polaroid {
-            background: #fff;
-            padding: 15px 15px 50px 15px;
-            color: #000;
-            box-shadow: 10px 10px 20px rgba(0,0,0,0.8);
-            position: relative;
-            width: 300px;
+            background: #fff; padding: 15px 15px 60px 15px;
+            color: #000; box-shadow: 10px 10px 30px rgba(0,0,0,0.9);
+            position: relative; width: 320px;
             transition: transform 0.2s;
         }
         
-        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 100; }
         
         .polaroid img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            object-position: top;
-            filter: grayscale(100%) contrast(1.2);
-            border: 1px solid #ccc;
+            width: 100%; height: 320px; object-fit: cover; object-position: center;
+            filter: grayscale(100%) contrast(1.2); border: 1px solid #333;
         }
 
         .caption {
-            font-family: 'Special Elite', cursive;
-            position: absolute;
-            bottom: 10px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-            color: var(--blood);
+            font-family: 'Special Elite', cursive; position: absolute; bottom: 15px; left: 0;
+            width: 100%; text-align: center; font-weight: bold; font-size: 1.4rem; color: var(--blood);
         }
 
         .tape-strip {
-            width: 100px; height: 30px;
-            background: var(--tape);
-            position: absolute; top: -15px; left: 35%;
-            transform: rotate(2deg);
-            backdrop-filter: blur(2px);
+            width: 120px; height: 35px; background: var(--tape);
+            position: absolute; top: -15px; left: 30%; transform: rotate(2deg);
+            backdrop-filter: blur(4px); box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
-        /* --- FILES --- */
+        /* --- GRAPHIC EVIDENCE SECTION --- */
+        .graphic-warning {
+            border: 2px dashed var(--blood); color: var(--blood); padding: 10px;
+            text-align: center; font-weight: bold; margin-bottom: 20px;
+        }
+
+        .evidence-locker {
+            background: #151515; padding: 40px; border: 1px solid #333;
+        }
+
+        /* --- DOSSIER FILES --- */
         .dossier-file {
-            background: #181818;
-            border-left: 8px solid var(--blood);
-            padding: 40px;
-            margin-bottom: 40px;
+            background: #181818; border-left: 10px solid var(--blood);
+            padding: 40px; margin-bottom: 40px;
         }
         
         .dossier-file h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2rem;
-            color: var(--highlight);
-            margin-bottom: 20px;
+            font-family: 'Oswald', sans-serif; font-size: 2.2rem;
+            color: var(--highlight); margin-bottom: 20px;
         }
 
         .highlight-text {
-            background: var(--highlight);
-            color: #000;
-            padding: 0 5px;
-            font-weight: bold;
+            background: var(--highlight); color: #000; padding: 2px 6px; font-weight: bold;
         }
 
         /* --- NATIONALISM SECTION --- */
         .national-box {
-            border: 10px solid var(--paper);
-            padding: 50px;
-            text-align: center;
-            background: var(--blood);
-            color: var(--paper);
+            border: 12px solid var(--paper); padding: 60px; text-align: center;
+            background: var(--blood); color: var(--paper);
         }
         
         .shield-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; margin-top: 50px;
         }
 
         .shield-card {
-            background: var(--paper);
-            color: var(--ink);
-            padding: 20px;
-            border: 4px solid var(--ink);
+            background: var(--paper); color: var(--ink); padding: 30px; border: 5px solid var(--ink);
         }
-
-        .evidence-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        .evidence-card {
-            border: 2px solid #333; padding: 20px; background: #111;
-        }
-        .evidence-card h4 {
-            color: var(--blood); font-family: 'Oswald'; font-size: 1.5rem; margin: 0 0 10px 0;
-        }
-
     </style>
 </head>
 <body>
 
+    <div class="noise"></div>
+
     <nav>
-        <a href="#marx">THE ARCHITECT</a>
-        <a href="#killers">THE BUTCHERS</a>
-        <a href="#che">CHE MYTH</a>
-        <a href="#terror">RED TERROR</a>
-        <a href="#modern">FAILURES</a>
-        <a href="#nationalism">THE CURE</a>
+        <a href="#marx">MARX</a>
+        <a href="#evidence">VISUAL PROOF</a>
+        <a href="#killers">DICTATORS</a>
+        <a href="#modern">ECONOMY</a>
+        <a href="#nationalism">THE SOLUTION</a>
     </nav>
 
     <div class="container" style="text-align: center;">
         
-        <!-- SHORT BRAND NAME -->
         <div class="brand-box">
             <h1 class="main-title">VANGUARD</h1>
         </div>
-        <br>
-        <div class="sub-tag">ARCHIVE 2026 // RESTRICTED ACCESS</div>
+        <p style="letter-spacing: 4px; color: var(--blood); font-weight: bold;">ARCHIVE: 2026 // DECLASSIFIED</p>
 
-        <!-- SECTION 1: MARX -->
+        <!-- MARX PROFILE -->
         <div style="text-align: left;">
-            <h2 id="marx" class="section-header">TARGET: KARL MARX</h2>
+            <h2 id="marx" class="section-header">TARGET: THE ARCHITECT</h2>
             
-            <div class="dossier-file" style="display: flex; flex-wrap: wrap; gap: 40px;">
+            <div class="dossier-file" style="display: flex; flex-wrap: wrap; gap: 50px;">
                 <div class="polaroid" style="transform: rotate(-3deg);">
                     <div class="tape-strip"></div>
                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png/640px-Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png" alt="Marx">
@@ -252,22 +180,85 @@
 
                 <div style="flex: 2; min-width: 300px;">
                     <h3>BACKGROUND & HYPOCRISY</h3>
-                    <p><strong>NAME:</strong> Karl Heinrich Marx (1818–1883)</p>
-                    <p><strong>ORIGIN:</strong> Born into a long line of Jewish Rabbis in Prussia. His father converted the family to <strong>Lutheranism</strong> to avoid anti-Jewish job laws. Marx later became a militant atheist and wrote anti-semitic essays (<em>"On the Jewish Question"</em>).</p>
-                    <br>
-                    <p><strong>THE LAZY REVOLUTIONARY:</strong><br>
-                    He championed the worker but <span class="highlight-text">NEVER worked a job</span>.
-                    <br>• Never visited a factory.
-                    <br>• Let his children live in poverty.
-                    <br>• Lived off the wealth of his rich friend, <strong>Friedrich Engels</strong>.
-                    </p>
+                    <p><strong>NAME:</strong> Karl Heinrich Marx</p>
+                    <p><strong>RELIGION:</strong> Born Jewish (Rabbinical Lineage). Converted to Lutheranism by his father. Became Militant Atheist.</p>
+                    <p><strong>LIFESTYLE:</strong> Marx wrote the manual on "Labor" but <span class="highlight-text">NEVER WORKED A JOB</span>. He lived in squalor while demanding control of the world's wealth. He relied entirely on charity from <strong>Friedrich Engels</strong>, a rich industrialist heir.</p>
                 </div>
             </div>
         </div>
 
-        <!-- SECTION 2: DICTATORS -->
+        <!-- SECTION: VISUAL EVIDENCE (NEW) -->
         <div style="text-align: left;">
-            <h2 id="killers" class="section-header">THE BUTCHERS BILL</h2>
+            <h2 id="evidence" class="section-header">VISUAL PROOF</h2>
+        </div>
+
+        <div class="evidence-locker">
+            <div class="graphic-warning">WARNING: GRAPHIC HISTORICAL IMAGES</div>
+
+            <div class="polaroid-grid">
+                
+                <!-- PROOF 1: SKULLS (Updated Image) -->
+                <div class="polaroid" style="width: 450px;">
+                    <div class="tape-strip"></div>
+                    <!-- CAMBODIA IMAGE -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Killing_Fields_20170222-1.jpg/640px-Killing_Fields_20170222-1.jpg" alt="Skulls Cambodia">
+                    <div class="caption">CAMBODIA: 1979</div>
+                </div>
+
+                <div style="flex: 1; color: var(--paper); padding: 20px;">
+                    <h3>THE KILLING FIELDS</h3>
+                    <p>This stupa is filled with the skulls of thousands of civilians murdered by the Khmer Rouge to create a "classless" society.
+                    <br><br>
+                    <strong>EVIDENCE:</strong> 2 Million people (25% of the country) were killed in just 4 years.</p>
+                </div>
+
+            </div>
+
+            <hr style="border: 1px dashed #333; margin: 40px 0;">
+
+            <div class="polaroid-grid">
+                
+                <!-- PROOF 2: GULAG (Updated Image) -->
+                <div class="polaroid" style="width: 450px; transform: rotate(1deg);">
+                    <div class="tape-strip"></div>
+                    <!-- GULAG IMAGE -->
+                    <img src="https://imgs.search.brave.com/8ykhpAJ2ZqixvWoiVWzswHtB33R_6ChTxjnAwTxs3Bg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/aGlzdG9yeWNvbGxl/Y3Rpb24uY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzA5/L0NvbnZpY3RzLXNs/ZWVwLWluc2lkZS1v/Zi1hLXNvZC1jb3Zl/cmVkLWhvdXNlLWlu/LWEtU2liZXJpYW4t/Z3VsYWcuLVNpYmVy/aWEtVVNTUi4tRGF0/ZS11bnNwZWNpZmll/ZC4tTGlicmFyeS1v/Zi1Db25ncmVzcy5q/cGc" alt="Gulag">
+                    <div class="caption">USSR: GULAG SLAVES</div>
+                </div>
+
+                <div style="flex: 1; color: var(--paper); padding: 20px;">
+                    <h3>THE GULAG SYSTEM</h3>
+                    <p>These are convicts in a Siberian labor camp. Communism abolished unemployment by making "vagrancy" illegal and arresting millions of people for "Anti-Soviet" thoughts. They mined gold and uranium in -40° temperatures.</p>
+                </div>
+
+            </div>
+            
+             <hr style="border: 1px dashed #333; margin: 40px 0;">
+
+            <div class="polaroid-grid">
+                
+                <!-- PROOF 3: BERLIN WALL -->
+                <div class="polaroid" style="width: 450px; transform: rotate(-1deg);">
+                    <div class="tape-strip"></div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/640px-Berlinermauer.jpg" alt="Berlin Wall">
+                    <div class="caption">NO EXIT ALLOWED</div>
+                </div>
+
+                <div style="flex: 1; color: var(--paper); padding: 20px;">
+                    <h3>THE PRISON STATE</h3>
+                    <p>If Communism was a paradise, why did they have to build a wall with machine gun towers to keep people <strong>IN</strong>?
+                    <br><br>
+                    Guards shot anyone trying to flee to the Capitalist West.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION: THE DICTATORS -->
+        <div style="text-align: left;">
+            <h2 id="killers" class="section-header">THE DICTATORS</h2>
         </div>
 
         <div class="polaroid-grid">
@@ -288,89 +279,61 @@
             </div>
         </div>
 
-        <div class="dossier-file" style="margin-top: 40px; text-align: left;">
-            <h3>CASE FILE: THE HOLODOMOR (1932-33)</h3>
-            <p><strong>THE WEAPON:</strong> Starvation.</p>
-            <p>Stalin seized all grain from Ukraine. He sealed the borders. <strong>3.9 MILLION DEAD.</strong> Parents ate their own children to survive. It was not a weather event; it was policy.</p>
-        </div>
-
-        <!-- SECTION 3: CHE GUEVARA -->
+        <!-- MODERN DAY FAILURES -->
         <div style="text-align: left;">
-            <h2 id="che" class="section-header">THE CHE MYTH</h2>
+            <h2 id="modern" class="section-header">ECONOMIC COLLAPSE</h2>
         </div>
         
-        <div class="dossier-file" style="background: #1a1a1a; border-left: 6px solid #fff; text-align: left;">
-            <div style="display: flex; gap: 30px; align-items: center; flex-wrap: wrap;">
-                <div style="width: 200px;">
-                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/480px-CheHigh.jpg" style="width: 100%; border: 4px solid #fff; filter: grayscale(100%);">
-                     <div style="background:white; color:black; text-align:center; font-weight:bold;">RACIST KILLER</div>
+        <div class="dossier-file">
+            <h3>VENEZUELA: THE PRICE OF SOCIALISM</h3>
+            <p><strong>CONTEXT:</strong> Venezuela sits on the world's largest oil reserve. It should be rich. In 2013, they went Full Socialist.</p>
+            <p><strong>RESULT:</strong></p>
+            <ul>
+                <li><strong>Currency Worthless:</strong> People weave bags out of money because the paper is worth more than the value.</li>
+                <li><strong>The "Maduro Diet":</strong> 75% of the population lost 19lbs due to starvation.</li>
+                <li><strong>Exodus:</strong> 7 Million refugees fled the country.</li>
+            </ul>
+        </div>
+
+        <!-- CHE GUEVARA -->
+        <div style="background: #fff; color: #000; padding: 40px; margin: 40px 0; border: 4px solid #000; text-align: left;">
+            <div style="display: flex; gap: 30px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/480px-CheHigh.jpg" style="width: 200px; filter: grayscale(100%) contrast(2);">
+                <div>
+                    <h3 style="color: #b30000; font-family:'Anton'; font-size: 3rem;">THE CHE MYTH</h3>
+                    <p style="font-weight: bold;">"We executed many people by firing squad without knowing if they were fully guilty." - Che Guevara</p>
+                    <p>He was not a hero. He was a racist, homophobe, and executioner for the Castro regime.</p>
                 </div>
-                <div style="flex:1;">
-                    <h3>NOT A HERO</h3>
-                    <p>College students wear his face, but Che was a monster.</p>
-                    <p><strong>HIS QUOTE:</strong> <em>"We executed many people by firing squad without knowing if they were fully guilty."</em></p>
-                    <p><strong>THE RACIST:</strong> Diary: <em>"The Negro is indolent and lazy."</em></p>
-                    <p><strong>THE HOMOPHOBE:</strong> Founded UMAP camps to enslave gay men.</p>
-                </div>
             </div>
         </div>
 
-        <!-- SECTION 4: RED TERROR -->
-        <div style="text-align: left;">
-            <h2 id="terror" class="section-header">TERROR MACHINE</h2>
-        </div>
-        
-        <div class="evidence-grid" style="text-align: left;">
-            <div class="evidence-card">
-                <h4>THE HANGING ORDER</h4>
-                <p>Lenin (1918): "Hang (publicly) at least 100 rich bastards... Seize their grain... Make an example."</p>
-            </div>
-            <div class="evidence-card">
-                <h4>THE STASI</h4>
-                <p>East Germany: <strong>1 in 6.5 people</strong> were informants. Wives spied on husbands. They collected sweat samples to track people with dogs.</p>
-            </div>
-            <div class="evidence-card">
-                <h4>CULTURAL REV.</h4>
-                <p>Mao destroyed history. Temples smashed. Teachers beaten to death by students. <strong>Year Zero mentality.</strong></p>
-            </div>
-        </div>
-
-        <!-- SECTION 5: MODERN -->
-        <div style="text-align: left;">
-            <h2 id="modern" class="section-header">MODERN FAILURE</h2>
-        </div>
-        <div class="dossier-file" style="text-align: left;">
-            <h3>VENEZUELA & NORTH KOREA</h3>
-            <p><strong>VENEZUELA:</strong> Richest in oil, yet people hunt zoo animals for food. 1,000,000% inflation.</p>
-            <p><strong>NORTH KOREA:</strong> A prison state. "Three Generations of Punishment" rule means your grandkids go to jail for your crime.</p>
-        </div>
-
-        <!-- SECTION 6: NATIONALISM -->
-        <h2 id="nationalism" class="section-header" style="color: white; border-color: white; background: var(--blood);">THE IMMUNE SYSTEM</h2>
+        <!-- NATIONALISM / CURE -->
+        <h2 id="nationalism" class="section-header" style="background: var(--blood); color: var(--paper); border-color: var(--paper);">THE IMMUNE SYSTEM</h2>
 
         <div class="national-box">
             <h2 style="font-size: 3rem; margin-bottom: 20px;">NATIONALISM IS DEFENSE</h2>
             <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto;">
-                Communism destroys borders, culture, and family to create slaves. Nationalism protects them.
+                Communism is a virus that attacks Culture, Borders, and Family. Nationalism protects them.
             </p>
 
             <div class="shield-grid">
                 <div class="shield-card">
-                    <h3 style="color: var(--blood);">SOVEREIGNTY</h3>
-                    <p>We do not rely on Globalism. We build our own.</p>
+                    <h3 style="color: var(--blood);">01. BORDERS</h3>
+                    <p>Borders protect local workers from global labor exploitation.</p>
                 </div>
                 <div class="shield-card">
-                    <h3 style="color: var(--blood);">HERITAGE</h3>
-                    <p>History is a legacy, not oppression. Honor the ancestors.</p>
+                    <h3 style="color: var(--blood);">02. HERITAGE</h3>
+                    <p>History is a foundation. We honor our ancestors, we do not erase them.</p>
                 </div>
                 <div class="shield-card">
-                    <h3 style="color: var(--blood);">FAMILY</h3>
-                    <p>The family is the first defense against the State.</p>
+                    <h3 style="color: var(--blood);">03. FAMILY</h3>
+                    <p>The Nuclear Family is the only institution stronger than the State.</p>
                 </div>
             </div>
         </div>
         <br><br>
-        <p style="color: #666;">VANGUARD ARCHIVE // END OF FILE</p>
+        <p style="color: #555;">VANGUARD ARCHIVE 2026 // END OF FILE</p>
+
     </div>
 
 </body>
