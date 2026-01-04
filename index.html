@@ -3,338 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VANGUARD // EVIDENCE ARCHIVE</title>
+    <title>VANGUARD ARCHIVE // STREET WALL</title>
+    <!-- Importing Distinct "Street" Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Special+Elite&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
-        /* --- BRUTALIST AESTHETIC --- */
+        /* --- CORE VARIABLES --- */
         :root {
-            --bg: #0b0b0b;
-            --paper: #dcdcdc;
-            --blood: #cc0000;
-            --ink: #050505;
-            --highlight: #ffd700;
-            --tape: rgba(255, 255, 255, 0.5);
+            --bg-color: #121212;
+            --paper-aged: #d8cba9; /* Yellowed Tape/Paper */
+            --paper-white: #f0f0f0;
+            --alert-red: #cc0000;
+            --ink-black: #080808;
+            --tape: rgba(255, 255, 255, 0.35);
         }
 
+        /* --- GLOBAL RESET & TEXTURE --- */
         body {
-            background-color: var(--bg);
-            color: var(--paper);
-            font-family: 'Special Elite', monospace;
+            background-color: var(--bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/concrete-wall.png');
             margin: 0;
-            padding: 0;
-            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
-            line-height: 1.6;
+            padding: 40px 10px;
+            font-family: 'Special Elite', monospace; /* Typewriter feel */
             overflow-x: hidden;
+            color: #111;
         }
 
-        /* --- NOISE OVERLAY --- */
-        .noise {
+        /* Overlay to give everything a gritty film grain */
+        .noise-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: url('https://www.transparenttextures.com/patterns/stardust.png');
-            opacity: 0.05; pointer-events: none; z-index: 9999;
+            opacity: 0.1; pointer-events: none; z-index: 9999;
         }
 
-        /* --- NAVIGATION --- */
-        nav {
-            background: var(--ink);
-            border-bottom: 2px solid var(--blood);
-            padding: 15px;
-            position: sticky; top: 0; z-index: 1000;
-            display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+        /* --- TITLE HEADER (GRAFFITI STYLE) --- */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
         }
 
-        nav a {
-            color: var(--paper); text-decoration: none;
-            font-family: 'Oswald', sans-serif; font-size: 1.1rem;
-            text-transform: uppercase; padding: 5px 15px; border: 1px solid #333;
-            transition: 0.3s;
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 5rem;
+            color: #f2f2f2;
+            text-shadow: 6px 6px 0px var(--alert-red);
+            transform: rotate(-3deg);
+            margin: 0;
+            line-height: 0.8;
+            letter-spacing: -2px;
         }
 
-        nav a:hover {
-            background: var(--blood); color: #fff; transform: skew(-10deg);
+        .subtitle {
+            background: #000;
+            color: #fff;
+            display: inline-block;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            padding: 8px 25px;
+            transform: rotate(2deg);
+            margin-top: 15px;
+            border: 2px solid white;
         }
 
-        /* --- CONTAINER --- */
-        .container {
-            max-width: 1200px; margin: 0 auto; padding: 50px 20px; text-align: left;
+        /* --- MASONRY WALL LAYOUT --- */
+        .wall {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* --- POSTER BASE STYLE --- */
+        .poster {
+            width: 320px;
+            padding: 20px;
+            box-shadow: 10px 15px 30px rgba(0,0,0,0.8);
+            position: relative;
+            /* No interaction transition on transform anymore */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: default; /* Regular cursor */
+        }
+
+        /* NO HOVER MOVEMENT - Removed Transform/Scale */
+        .poster:hover {
+            z-index: 50; /* Only brings it to front if overlapped */
+            box-shadow: 15px 20px 40px black; /* Darker shadow only */
+        }
+
+        /* --- DISTINCT POSTER TYPES --- */
+        .type-wanted { background-color: var(--paper-aged); border: 1px solid #999; }
+        .type-propaganda { background-color: var(--alert-red); color: white; border: 5px solid white; }
+        .type-evidence { background-color: #fff; padding-bottom: 50px; } /* Polaroid Style */
+        .type-doc { background-color: #111; color: var(--paper-aged); border: 2px solid var(--paper-aged); }
+
+        /* --- IMAGES (Rough, Photocopy look) --- */
+        img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.3); /* Photocopy effect */
+            border: 2px solid #222;
+            margin-bottom: 15px;
+        }
+
+        /* --- TAPE STRIPS (The Secret Sauce for Realism) --- */
+        .tape {
+            width: 120px;
+            height: 35px;
+            background: var(--tape);
+            position: absolute;
+            top: -15px;
+            left: 30%;
+            transform: rotate(-2deg);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .tape-corner {
+            width: 50px; height: 100px; background: var(--tape);
+            position: absolute; top: -10px; right: -10px; transform: rotate(45deg);
         }
 
         /* --- TYPOGRAPHY --- */
-        h1, h2, h3 { font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: 1; margin: 0; }
-
-        .brand-box {
-            border: 10px solid var(--paper); display: inline-block;
-            padding: 30px 60px; margin: 40px auto; background: var(--ink);
+        .poster h2 {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 2.8rem;
+            line-height: 0.9;
+            margin: 10px 0;
         }
 
-        .main-title { font-size: 7rem; color: var(--paper); letter-spacing: 5px; }
-
-        .section-header {
-            font-size: 4rem; background: var(--paper); color: var(--ink);
-            padding: 10px 40px; margin: 100px 0 50px 0;
-            display: inline-block; transform: rotate(-1deg); border: 8px solid var(--blood);
+        .poster h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            border-bottom: 2px solid;
+            margin-bottom: 10px;
+            display: inline-block;
         }
 
-        /* --- THE POLAROIDS (Evidence Style) --- */
-        .polaroid-grid {
-            display: flex; flex-wrap: wrap; gap: 50px; justify-content: center;
-        }
-
-        .polaroid {
-            background: #fff; padding: 15px 15px 60px 15px;
-            color: #000; box-shadow: 10px 10px 30px rgba(0,0,0,0.9);
-            position: relative; width: 320px;
-            transition: transform 0.2s;
+        .poster p, .poster li {
+            font-size: 0.95rem;
+            text-align: left;
+            line-height: 1.35;
+            margin-bottom: 8px;
         }
         
-        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 100; }
-        
-        .polaroid img {
-            width: 100%; height: 320px; object-fit: cover; object-position: center;
-            filter: grayscale(100%) contrast(1.2); border: 1px solid #333;
+        ul { padding-left: 20px; text-align: left; }
+
+        /* --- ROTATION RANDOMIZER (Fixed - No movement on hover) --- */
+        .poster:nth-child(1n) { transform: rotate(1.5deg); }
+        .poster:nth-child(2n) { transform: rotate(-2deg); }
+        .poster:nth-child(3n) { transform: rotate(3deg); margin-top: 30px; }
+        .poster:nth-child(4n) { transform: rotate(-1deg); }
+
+        /* --- CUSTOM CLASSES --- */
+        .big-number {
+            font-family: 'Anton';
+            font-size: 6rem;
+            line-height: 0.8;
+            margin-bottom: 10px;
         }
 
-        .caption {
-            font-family: 'Special Elite', cursive; position: absolute; bottom: 15px; left: 0;
-            width: 100%; text-align: center; font-weight: bold; font-size: 1.4rem; color: var(--blood);
-        }
-
-        .tape-strip {
-            width: 120px; height: 35px; background: var(--tape);
-            position: absolute; top: -15px; left: 30%; transform: rotate(2deg);
-            backdrop-filter: blur(4px); box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        /* --- GRAPHIC EVIDENCE SECTION --- */
-        .graphic-warning {
-            border: 2px dashed var(--blood); color: var(--blood); padding: 10px;
-            text-align: center; font-weight: bold; margin-bottom: 20px;
-        }
-
-        .evidence-locker {
-            background: #151515; padding: 40px; border: 1px solid #333;
-        }
-
-        /* --- DOSSIER FILES --- */
-        .dossier-file {
-            background: #181818; border-left: 10px solid var(--blood);
-            padding: 40px; margin-bottom: 40px;
-        }
-        
-        .dossier-file h3 {
-            font-family: 'Oswald', sans-serif; font-size: 2.2rem;
-            color: var(--highlight); margin-bottom: 20px;
-        }
-
-        .highlight-text {
-            background: var(--highlight); color: #000; padding: 2px 6px; font-weight: bold;
-        }
-
-        /* --- NATIONALISM SECTION --- */
-        .national-box {
-            border: 12px solid var(--paper); padding: 60px; text-align: center;
-            background: var(--blood); color: var(--paper);
-        }
-        
-        .shield-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px; margin-top: 50px;
-        }
-
-        .shield-card {
-            background: var(--paper); color: var(--ink); padding: 30px; border: 5px solid var(--ink);
-        }
     </style>
 </head>
 <body>
 
-    <div class="noise"></div>
+    <div class="noise-overlay"></div>
 
-    <nav>
-        <a href="#marx">MARX</a>
-        <a href="#evidence">VISUAL PROOF</a>
-        <a href="#killers">DICTATORS</a>
-        <a href="#modern">ECONOMY</a>
-        <a href="#nationalism">THE SOLUTION</a>
-    </nav>
+    <header>
+        <h1>VANGUARD</h1>
+        <div class="subtitle">ARCHIVE 2026: THE STREET WALL</div>
+    </header>
 
-    <div class="container" style="text-align: center;">
-        
-        <div class="brand-box">
-            <h1 class="main-title">VANGUARD</h1>
-        </div>
-        <p style="letter-spacing: 4px; color: var(--blood); font-weight: bold;">ARCHIVE: 2026 // DECLASSIFIED</p>
+    <div class="wall">
 
-        <!-- MARX PROFILE -->
-        <div style="text-align: left;">
-            <h2 id="marx" class="section-header">TARGET: THE ARCHITECT</h2>
+        <!-- POSTER 1: MARX WANTED POSTER -->
+        <div class="poster type-wanted">
+            <div class="tape"></div>
+            <div style="border: 4px solid #cc0000; color: #cc0000; font-family:'Anton'; font-size: 2rem; padding: 2px 10px; margin-bottom: 10px;">FAILED</div>
             
-            <div class="dossier-file" style="display: flex; flex-wrap: wrap; gap: 50px;">
-                <div class="polaroid" style="transform: rotate(-3deg);">
-                    <div class="tape-strip"></div>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png/640px-Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png" alt="Marx">
-                    <div class="caption">FAILED PROPHET</div>
-                </div>
-
-                <div style="flex: 2; min-width: 300px;">
-                    <h3>BACKGROUND & HYPOCRISY</h3>
-                    <p><strong>NAME:</strong> Karl Heinrich Marx</p>
-                    <p><strong>RELIGION:</strong> Born Jewish (Rabbinical Lineage). Converted to Lutheranism by his father. Became Militant Atheist.</p>
-                    <p><strong>LIFESTYLE:</strong> Marx wrote the manual on "Labor" but <span class="highlight-text">NEVER WORKED A JOB</span>. He lived in squalor while demanding control of the world's wealth. He relied entirely on charity from <strong>Friedrich Engels</strong>, a rich industrialist heir.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION: VISUAL EVIDENCE (NEW) -->
-        <div style="text-align: left;">
-            <h2 id="evidence" class="section-header">VISUAL PROOF</h2>
-        </div>
-
-        <div class="evidence-locker">
-            <div class="graphic-warning">WARNING: GRAPHIC HISTORICAL IMAGES</div>
-
-            <div class="polaroid-grid">
-                
-                <!-- PROOF 1: SKULLS (Updated Image) -->
-                <div class="polaroid" style="width: 450px;">
-                    <div class="tape-strip"></div>
-                    <!-- CAMBODIA IMAGE -->
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Killing_Fields_20170222-1.jpg/640px-Killing_Fields_20170222-1.jpg" alt="Skulls Cambodia">
-                    <div class="caption">CAMBODIA: 1979</div>
-                </div>
-
-                <div style="flex: 1; color: var(--paper); padding: 20px;">
-                    <h3>THE KILLING FIELDS</h3>
-                    <p>This stupa is filled with the skulls of thousands of civilians murdered by the Khmer Rouge to create a "classless" society.
-                    <br><br>
-                    <strong>EVIDENCE:</strong> 2 Million people (25% of the country) were killed in just 4 years.</p>
-                </div>
-
-            </div>
-
-            <hr style="border: 1px dashed #333; margin: 40px 0;">
-
-            <div class="polaroid-grid">
-                
-                <!-- PROOF 2: GULAG (Updated Image) -->
-                <div class="polaroid" style="width: 450px; transform: rotate(1deg);">
-                    <div class="tape-strip"></div>
-                    <!-- GULAG IMAGE -->
-                    <img src="https://imgs.search.brave.com/8ykhpAJ2ZqixvWoiVWzswHtB33R_6ChTxjnAwTxs3Bg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/aGlzdG9yeWNvbGxl/Y3Rpb24uY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzA5/L0NvbnZpY3RzLXNs/ZWVwLWluc2lkZS1v/Zi1hLXNvZC1jb3Zl/cmVkLWhvdXNlLWlu/LWEtU2liZXJpYW4t/Z3VsYWcuLVNpYmVy/aWEtVVNTUi4tRGF0/ZS11bnNwZWNpZmll/ZC4tTGlicmFyeS1v/Zi1Db25ncmVzcy5q/cGc" alt="Gulag">
-                    <div class="caption">USSR: GULAG SLAVES</div>
-                </div>
-
-                <div style="flex: 1; color: var(--paper); padding: 20px;">
-                    <h3>THE GULAG SYSTEM</h3>
-                    <p>These are convicts in a Siberian labor camp. Communism abolished unemployment by making "vagrancy" illegal and arresting millions of people for "Anti-Soviet" thoughts. They mined gold and uranium in -40° temperatures.</p>
-                </div>
-
-            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png/640px-Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png" alt="Karl Marx">
             
-             <hr style="border: 1px dashed #333; margin: 40px 0;">
-
-            <div class="polaroid-grid">
-                
-                <!-- PROOF 3: BERLIN WALL -->
-                <div class="polaroid" style="width: 450px; transform: rotate(-1deg);">
-                    <div class="tape-strip"></div>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/640px-Berlinermauer.jpg" alt="Berlin Wall">
-                    <div class="caption">NO EXIT ALLOWED</div>
-                </div>
-
-                <div style="flex: 1; color: var(--paper); padding: 20px;">
-                    <h3>THE PRISON STATE</h3>
-                    <p>If Communism was a paradise, why did they have to build a wall with machine gun towers to keep people <strong>IN</strong>?
-                    <br><br>
-                    Guards shot anyone trying to flee to the Capitalist West.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- SECTION: THE DICTATORS -->
-        <div style="text-align: left;">
-            <h2 id="killers" class="section-header">THE DICTATORS</h2>
-        </div>
-
-        <div class="polaroid-grid">
-            <div class="polaroid" style="transform: rotate(2deg);">
-                <div class="tape-strip"></div>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Joseph_Stalin%2C_1950_%28cropped%29.jpg/640px-Joseph_Stalin%2C_1950_%28cropped%29.jpg" alt="Stalin">
-                <div class="caption">STALIN: 20M DEAD</div>
-            </div>
-            <div class="polaroid" style="transform: rotate(-2deg);">
-                <div class="tape-strip"></div>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mao_Zedong_sitting_%283x4_cropped%29%282%29.jpg/640px-Mao_Zedong_sitting_%283x4_cropped%29%282%29.jpg" alt="Mao">
-                <div class="caption">MAO: 65M DEAD</div>
-            </div>
-            <div class="polaroid" style="transform: rotate(1deg);">
-                <div class="tape-strip"></div>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Pol_Pot_%28cropped%29.jpg/640px-Pol_Pot_%28cropped%29.jpg" alt="Pol Pot">
-                <div class="caption">POL POT: 2M DEAD</div>
-            </div>
-        </div>
-
-        <!-- MODERN DAY FAILURES -->
-        <div style="text-align: left;">
-            <h2 id="modern" class="section-header">ECONOMIC COLLAPSE</h2>
-        </div>
-        
-        <div class="dossier-file">
-            <h3>VENEZUELA: THE PRICE OF SOCIALISM</h3>
-            <p><strong>CONTEXT:</strong> Venezuela sits on the world's largest oil reserve. It should be rich. In 2013, they went Full Socialist.</p>
-            <p><strong>RESULT:</strong></p>
+            <h2>THE<br>ARCHITECT</h2>
             <ul>
-                <li><strong>Currency Worthless:</strong> People weave bags out of money because the paper is worth more than the value.</li>
-                <li><strong>The "Maduro Diet":</strong> 75% of the population lost 19lbs due to starvation.</li>
-                <li><strong>Exodus:</strong> 7 Million refugees fled the country.</li>
+                <li><strong>ORIGIN:</strong> Born to a Rabbinical family in Trier, Prussia. Father forced to convert to Christianity (Lutheranism). Marx became a Militant Atheist.</li>
+                <li><strong>LIFESTYLE:</strong> Never held a physical job. Mismanaged family finances. Survived on charity from wealthy Friedrich Engels.</li>
             </ul>
         </div>
 
-        <!-- CHE GUEVARA -->
-        <div style="background: #fff; color: #000; padding: 40px; margin: 40px 0; border: 4px solid #000; text-align: left;">
-            <div style="display: flex; gap: 30px;">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/480px-CheHigh.jpg" style="width: 200px; filter: grayscale(100%) contrast(2);">
-                <div>
-                    <h3 style="color: #b30000; font-family:'Anton'; font-size: 3rem;">THE CHE MYTH</h3>
-                    <p style="font-weight: bold;">"We executed many people by firing squad without knowing if they were fully guilty." - Che Guevara</p>
-                    <p>He was not a hero. He was a racist, homophobe, and executioner for the Castro regime.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- NATIONALISM / CURE -->
-        <h2 id="nationalism" class="section-header" style="background: var(--blood); color: var(--paper); border-color: var(--paper);">THE IMMUNE SYSTEM</h2>
-
-        <div class="national-box">
-            <h2 style="font-size: 3rem; margin-bottom: 20px;">NATIONALISM IS DEFENSE</h2>
-            <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto;">
-                Communism is a virus that attacks Culture, Borders, and Family. Nationalism protects them.
+        <!-- POSTER 2: THE DEATH SCOREBOARD -->
+        <div class="poster type-propaganda">
+            <div class="tape-corner"></div>
+            <div class="big-number">100<br>MIL</div>
+            <h2>DEAD</h2>
+            <p style="text-align: center; border-top: 1px solid white; border-bottom: 1px solid white; padding: 5px;">THE "EXPERIMENT" RESULTS:</p>
+            <p style="text-align: center; font-size: 1.1rem; font-weight: bold;">
+                CHINA: 65,000,000<br>
+                USSR: 20,000,000<br>
+                CAMBODIA: 2,000,000<br>
+                N. KOREA: 2,000,000
             </p>
+        </div>
 
-            <div class="shield-grid">
-                <div class="shield-card">
-                    <h3 style="color: var(--blood);">01. BORDERS</h3>
-                    <p>Borders protect local workers from global labor exploitation.</p>
-                </div>
-                <div class="shield-card">
-                    <h3 style="color: var(--blood);">02. HERITAGE</h3>
-                    <p>History is a foundation. We honor our ancestors, we do not erase them.</p>
-                </div>
-                <div class="shield-card">
-                    <h3 style="color: var(--blood);">03. FAMILY</h3>
-                    <p>The Nuclear Family is the only institution stronger than the State.</p>
-                </div>
+        <!-- POSTER 3: PHOTO EVIDENCE (SKULLS) -->
+        <div class="poster type-evidence">
+            <div class="tape"></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Killing_Fields_20170222-1.jpg/640px-Killing_Fields_20170222-1.jpg" style="height: 250px;">
+            <h2 style="font-size: 2rem; color: #cc0000;">CAMBODIA</h2>
+            <p><strong>YEAR ZERO (1975-1979)</strong></p>
+            <p>The Khmer Rouge executed 25% of the population in mass graves. They targeted teachers, doctors, and anyone who wore glasses.</p>
+        </div>
+
+        <!-- POSTER 4: ECONOMIC LOGIC -->
+        <div class="poster type-doc">
+            <div class="tape"></div>
+            <h2 style="color: #ffff00; font-size: 2rem;">ECONOMICS<br>LESSON</h2>
+            <h3>CALCULATION PROBLEM</h3>
+            <p>1. Markets use <strong>Prices</strong> to signal what people need (Information).</p>
+            <p>2. Communism bans prices. Planners <strong>GUESS</strong>.</p>
+            <p>3. They guess wrong. This creates surpluses of useless goods and shortages of food.</p>
+            <p style="text-align: center; color: yellow; border: 1px solid yellow; padding: 5px;">RESULT: FAMINE</p>
+        </div>
+
+        <!-- POSTER 5: STALIN (THE DICTATORS) -->
+        <div class="poster type-evidence">
+            <div class="tape"></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Joseph_Stalin%2C_1950_%28cropped%29.jpg/640px-Joseph_Stalin%2C_1950_%28cropped%29.jpg">
+            <h3>JOSEPH STALIN</h3>
+            <p><strong>CRIME: THE HOLODOMOR</strong></p>
+            <p>In 1932, Stalin confiscated all grain from Ukraine. He sealed the borders. <strong>3.9 Million people</strong> starved. Parents ate their children. It was state policy, not weather.</p>
+        </div>
+
+        <!-- POSTER 6: THE HANGING ORDER (LENIN) -->
+        <div class="poster type-wanted" style="background: white; border: none; padding: 15px;">
+            <div class="tape"></div>
+            <h3 style="background: black; color: white; padding: 2px 5px;">TELEGRAM: 1918</h3>
+            <div style="font-family: 'Courier New', monospace; font-size: 0.85rem; border: 2px dashed black; padding: 10px; margin-top: 5px; text-align: left;">
+                "Comrades!<br>
+                The uprising... must be crushed without pity.<br><br>
+                1. <strong>HANG</strong> (and make sure that the hanging takes place in full view of the people) no fewer than one hundred known kulaks, rich men, bloodsuckers.<br><br>
+                2. Publish their names.<br><br>
+                3. Seize all their grain."<br><br>
+                - Vladimir Lenin
             </div>
         </div>
-        <br><br>
-        <p style="color: #555;">VANGUARD ARCHIVE 2026 // END OF FILE</p>
+
+        <!-- POSTER 7: CHE GUEVARA -->
+        <div class="poster type-doc" style="border: 2px solid white;">
+            <div class="tape"></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/480px-CheHigh.jpg">
+            <h2 style="color: #cc0000; font-size: 2.5rem; transform: rotate(-10deg); text-shadow: 2px 2px 0 #fff; border: 2px solid red; display: inline-block;">KILLER</h2>
+            <p><strong>Quote (UN Speech, 1964):</strong><br><em>"We execute! And we will continue executing as long as it is necessary!"</em></p>
+            <p><strong>Racist Diary:</strong> "The Negro is indolent and lazy, and spends his money on frivolities."</p>
+            <p><strong>Anti-Gay:</strong> Founded UMAP labor camps to imprison gay men.</p>
+        </div>
+
+        <!-- POSTER 8: PHOTO EVIDENCE (GULAG) -->
+        <div class="poster type-evidence">
+            <div class="tape"></div>
+            <img src="https://imgs.search.brave.com/8ykhpAJ2ZqixvWoiVWzswHtB33R_6ChTxjnAwTxs3Bg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/aGlzdG9yeWNvbGxl/Y3Rpb24uY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzA5/L0NvbnZpY3RzLXNs/ZWVwLWluc2lkZS1v/Zi1hLXNvZC1jb3Zl/cmVkLWhvdXNlLWlu/LWEtU2liZXJpYW4t/Z3VsYWcuLVNpYmVy/aWEtVVNTUi4tRGF0/ZS11bnNwZWNpZmll/ZC4tTGlicmFyeS1v/Zi1Db25ncmVzcy5q/cGc">
+            <h2 style="font-size: 2rem;">GULAG</h2>
+            <p>Slavery became the Soviet Prison System. Millions sent to Siberia to mine gold at -40°C for having "Anti-Soviet Thoughts."</p>
+        </div>
+
+        <!-- POSTER 9: THE CURE (NATIONALISM) -->
+        <div class="poster type-propaganda" style="background: #232d4b; border-color: #ffd700;">
+            <div class="tape-corner"></div>
+            <div style="font-size: 5rem;">🛡️</div>
+            <h2>DEFEND<br>HOME</h2>
+            <p>NATIONALISM IS THE CURE</p>
+            <hr style="width: 100%; opacity: 0.5;">
+            <ul>
+                <li><strong>BORDERS:</strong> Protect local workers.</li>
+                <li><strong>CULTURE:</strong> History is a foundation.</li>
+                <li><strong>FAMILY:</strong> Stronger than the State.</li>
+            </ul>
+        </div>
+
+        <!-- POSTER 10: MAO ZEDONG -->
+        <div class="poster type-evidence">
+            <div class="tape"></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mao_Zedong_sitting_%283x4_cropped%29%282%29.jpg/640px-Mao_Zedong_sitting_%283x4_cropped%29%282%29.jpg">
+            <h3>MAO ZEDONG</h3>
+            <p><strong>CULTURAL REVOLUTION</strong></p>
+            <p>Mao commanded students to burn books, destroy ancient temples, and beat their teachers to death to destroy "Old Customs" and restart history.</p>
+        </div>
 
     </div>
+
+    <footer style="text-align: center; color: #555; margin-top: 80px; padding-bottom: 50px;">
+        <p>VANGUARD ARCHIVE // VERIFIED INFORMATION 2026</p>
+    </footer>
 
 </body>
 </html>
